@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script type="text/javascript">
+        localStorage.openpages = Date.now();
+        var onLocalStorageEvent = function (e) {
+            if (e.key == "page_available") {
+                //alert("Ya existe otra ventana abierta de VoyAlCine.net");
+                window.location.replace('/cerrar.aspx');
+            }
+        };
+        window.addEventListener('storage', onLocalStorageEvent, false);
+    </script>
+    <title>Cines Showcase by Voy al Cine</title>
+</head>
+<body>
+    <div class="navbar-account"> <span id="ctl00_lblLogin"><a href = 'resumen.aspx'> USUARIO  </a></span> <i class="lni lni-user"></i> </div>
+    <form method="post" action="./butacas.aspx" id="aspnetForm">
+        <input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+        <input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+        <input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="dDwtNTIxMzk0NTQ1O0zMzU0NTQ1TRIMMED" />
+        <input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="D2114CCF" />
+        <input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="wEWBAKM54rGBkzMzU0TRIMMED" />
+
+        <div class="referencias">
+            <img src="/img/AvSeat.jpg" height="15"> Disponible
+            <img src="/img/SoldSeat.jpg" height="15"> Vendida
+            <img src="/img/NotAvSeat.jpg" height="15"> No disponible
+            <img src="/img/SelSeat.jpg" height="15"> Seleccionada
+            <img src="/img/HandSeat.jpg" height="15"> Silla de ruedas
+        </div>
+
+        <div class="seatmap">
+            <input type="image" name="ctl00$Contenido$1" id="ctl00_Contenido_1" title="F1-A1" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$2" id="ctl00_Contenido_2" title="F1-A2" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$3" id="ctl00_Contenido_3" title="F1-A3" src="img/SoldSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$4" id="ctl00_Contenido_4" title="F1-A4" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$5" id="ctl00_Contenido_5" title="F2-A1" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$6" id="ctl00_Contenido_6" title="F2-A2" src="img/NotAvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$7" id="ctl00_Contenido_7" title="F2-A3" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$8" id="ctl00_Contenido_8" title="F2-A4" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$9" id="ctl00_Contenido_9" title="F3-A1" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$10" id="ctl00_Contenido_10" title="F3-A2" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$11" id="ctl00_Contenido_11" title="F3-A3" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$12" id="ctl00_Contenido_12" title="F3-A4" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$13" id="ctl00_Contenido_13" title="F4-A1" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$14" id="ctl00_Contenido_14" title="F4-A2" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$15" id="ctl00_Contenido_15" title="F4-A3" src="img/SoldSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$16" id="ctl00_Contenido_16" title="F4-A4" src="img/HandSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$17" id="ctl00_Contenido_17" title="F5-A1" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$18" id="ctl00_Contenido_18" title="F5-A2" src="img/SelSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$19" id="ctl00_Contenido_19" title="F5-A3" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$20" id="ctl00_Contenido_20" title="F5-A4" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$21" id="ctl00_Contenido_21" title="F6-A1" src="img/NotAvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$22" id="ctl00_Contenido_22" title="F6-A2" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$23" id="ctl00_Contenido_23" title="F6-A3" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$24" id="ctl00_Contenido_24" title="F6-A4" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$25" id="ctl00_Contenido_25" title="F7-A1" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$26" id="ctl00_Contenido_26" title="F7-A2" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$27" id="ctl00_Contenido_27" title="F7-A3" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$28" id="ctl00_Contenido_28" title="F7-A4" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$29" id="ctl00_Contenido_29" title="F8-A1" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$30" id="ctl00_Contenido_30" title="F8-A2" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$31" id="ctl00_Contenido_31" title="F8-A3" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$32" id="ctl00_Contenido_32" title="F8-A4" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$33" id="ctl00_Contenido_33" title="F9-A1" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$34" id="ctl00_Contenido_34" title="F9-A2" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$35" id="ctl00_Contenido_35" title="F9-A3" src="img/AvSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+            <input type="image" name="ctl00$Contenido$36" id="ctl00_Contenido_36" title="F9-A4" src="img/HandSeat.jpg" style="height:12px;width:12px;border-width:0px;" />
+        </div>
+    </form>
+</body>
+</html>

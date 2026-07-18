@@ -1,0 +1,8 @@
+{% macro movie_url(m) -%}
+/pelicula?{% if m.cinemark_id %}cm={{ m.cinemark_id }}{% endif %}{% if m.cinemark_id and m.showcase_id %}&{% endif %}{% if m.showcase_id %}sc={{ m.showcase_id }}{% endif %}
+{%- endmacro %}
+
+{% macro chain_badges(m) -%}
+{% if m.cinemark_id %}<span class="badge badge-cinemark">Cinemark</span>{% endif %}
+{% if m.showcase_id %}<span class="badge badge-showcase">Showcase</span>{% endif %}
+{%- endmacro %}

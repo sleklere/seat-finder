@@ -1,0 +1,120 @@
+{% for msg in errors %}
+<p class="chain-error">⚠️ {{ msg }}</p>
+{% endfor %}
+
+<div id="filters" class="filter-bar">
+  <input type="hidden" name="cm" value="{{ cm }}" data-filter>
+  <input type="hidden" name="sc" value="{{ sc }}" data-filter>
+  {% for d in selected_dates %}
+  <input type="hidden" name="fecha" value="{{ d }}" data-filter>
+  {% endfor %}
+  <input type="hidden" name="orden" value="{{ orden }}" data-filter>
+  <input type="hidden" name="lat" value="{{ lat }}" data-filter>
+  <input type="hidden" name="lon" value="{{ lon }}" data-filter>
+  <label>Desde
+    <select name="desde" data-filter onchange="reloadShowtimes()">
+      <option value="">—</option>
+      {% for t in time_options %}
+      <option value="{{ t }}" {% if t == desde %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Hasta
+    <select name="hasta" data-filter onchange="reloadShowtimes()">
+      <option value="">—</option>
+      {% for t in time_options %}
+      <option value="{{ t }}" {% if t == hasta %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Zona
+    <select name="zona" data-filter onchange="zonaChanged(this)">
+      {% for value, label in zonas %}
+      <option value="{{ value }}" {% if value == zona %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Radio
+    <select name="radio" data-filter onchange="reloadShowtimes()" {% if zona != "cerca" %}disabled{% endif %}>
+      {% for r in radios %}
+      <option value="{{ r }}" {% if r == radio %}selected{% endif %}>{{ r }} km</option>
+      {% endfor %}
+    </select>
+  </label>
+</div>
+
+{% if dates %}
+<nav class="date-tabs">
+  {% for d in dates %}
+  <a class="tab {% if d in selected_dates %}tab-active{% endif %}"
+     hx-get="/pelicula/funciones?{{ qs_toggle_date(d) }}"
+     hx-target="#showtimes" href="javascript:void(0)">{{ d[8:10] }}/{{ d[5:7] }}</a>
+  {% endfor %}
+</nav>
+<p class="date-hint">Tocá varios días para verlos juntos.</p>
+
+<p class="sort-toggle">
+  {% if orden == "disponibilidad" %}
+  Ordenado por disponibilidad —
+  <a hx-get="/pelicula/funciones?{{ qs(orden='hora') }}"
+     hx-target="#showtimes" href="javascript:void(0)">ordenar por hora</a>
+  {% else %}
+  Ordenado por hora —
+  <a hx-get="/pelicula/funciones?{{ qs(orden='disponibilidad') }}"
+     hx-target="#showtimes" href="javascript:void(0)">ordenar por disponibilidad</a>
+  {% endif %}
+</p>
+
+<div class="show-list">
+  {% for g in groups %}
+  {% if groups|length > 1 %}
+  <h3 class="day-header">{{ g.date[8:10] }}/{{ g.date[5:7] }}</h3>
+  {% endif %}
+  {% for s in g.rows %}
+  <article class="show-row">
+    <div class="show-time">{{ s.time }}</div>
+    <div class="show-info">
+      <div class="show-place">
+        <strong>{{ s.theater }}</strong>
+        <span class="badge badge-{{ s.chain }}">{{ "Cinemark" if s.chain == "cinemark" else "Showcase" }}</span>
+        {% if s.distance_km is not none %}
+        <span class="distance">a {{ "%.1f"|format(s.distance_km)|replace(".", ",") }} km</span>
+        {% endif %}
+      </div>
+      <div class="show-meta">
+        {% if s.room %}Sala {{ s.room }} · {% endif %}{{ s.format }}{% if s.language %} · {{ s.language }}{% endif %}
+      </div>
+    </div>
+    <div class="show-right">
+      {% if s.occupancy %}
+        {% set r = s.occupancy.free_ratio %}
+        {% if s.occupancy.available == 0 %}
+        <span class="occ occ-full">agotada, {{ s.occupancy.available }}/{{ s.occupancy.capacity }}</span>
+        {% elif r >= 0.5 %}
+        <span class="occ occ-high">muchas libres, {{ s.occupancy.available }}/{{ s.occupancy.capacity }}</span>
+        {% elif r >= 0.2 %}
+        <span class="occ occ-mid">{{ s.occupancy.available }}/{{ s.occupancy.capacity }}</span>
+        {% else %}
+        <span class="occ occ-low">{{ s.occupancy.available }}/{{ s.occupancy.capacity }}</span>
+        {% endif %}
+      {% elif s.chain == "showcase" and is_past(s) %}
+      <span class="occ occ-na">función finalizada</span>
+      {% elif s.chain == "showcase" %}
+      <button class="btn btn-outline btn-sm btn-butacas"
+              hx-get="/funcion/butacas?{{ s.buy_url.split('?', 1)[1] }}&t={{ s.time }}"
+              hx-swap="outerHTML" hx-disabled-elt="this">
+        <span class="btn-idle">Ver butacas</span>
+        <span class="btn-busy"><span class="spinner" aria-hidden="true"></span>buscando…</span>
+      </button>
+      {% else %}
+      <span class="occ occ-na">s/d</span>
+      {% endif %}
+      <a class="btn btn-primary btn-sm" href="{{ s.buy_url }}" target="_blank">Comprar</a>
+    </div>
+  </article>
+  {% endfor %}
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">No hay funciones para esos filtros.</p>
+{% endif %}

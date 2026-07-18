@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chain_badges %}
+{% block title %}{{ title }} — SeatFinder{% endblock %}
+{% block content %}
+<section class="hero hero-sm">
+  {% if movie and movie.poster_url %}
+  <div class="hero-bg" style="background-image:url('{{ movie.poster_url }}')"></div>
+  {% endif %}
+  <div class="hero-content">
+    {% if movie and movie.poster_url %}
+    <img class="hero-poster hero-poster-sm" src="{{ movie.poster_url }}" alt="{{ title }}">
+    {% endif %}
+    <div class="hero-text">
+      <h1>{{ title }}</h1>
+      {% if movie %}
+      <div class="chips">
+        {% if movie.run_time %}<span class="chip">{{ movie.run_time }} min</span>{% endif %}
+        {% if movie.rating %}<span class="chip">{{ movie.rating }}</span>{% endif %}
+        {% for f in movie.formats[:4] %}<span class="chip">{{ f }}</span>{% endfor %}
+      </div>
+      <div class="badges">{{ chain_badges(movie) }}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<p id="geo-aviso" class="chain-error" hidden></p>
+<div id="showtimes">
+  {% include "_showtimes.html" %}
+</div>
+<script>
+function collectParams() {
+  const p = new URLSearchParams();
+  document.querySelectorAll("#filters [data-filter]").forEach(el => {
+    // append (not set): several hidden "fecha" inputs carry the multi-day selection
+    if (!el.disabled && el.value) p.append(el.name, el.value);
+  });
+  return p;
+}
+function reloadShowtimes() {
+  htmx.ajax("GET", "/pelicula/funciones?" + collectParams(), "#showtimes");
+}
+function zonaChanged(sel) {
+  const aviso = document.getElementById("geo-aviso");
+  aviso.hidden = true;
+  const latI = document.querySelector("#filters [name=lat]");
+  const lonI = document.querySelector("#filters [name=lon]");
+  if (sel.value !== "cerca") {
+    latI.value = ""; lonI.value = "";
+    reloadShowtimes();
+    return;
+  }
+  const fail = () => {
+    aviso.textContent = "⚠️ No pudimos obtener tu ubicación; mostrando todas las zonas.";
+    aviso.hidden = false;
+    sel.value = ""; latI.value = ""; lonI.value = "";
+    reloadShowtimes();
+  };
+  if (!navigator.geolocation) { fail(); return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    latI.value = pos.coords.latitude.toFixed(4);
+    lonI.value = pos.coords.longitude.toFixed(4);
+    reloadShowtimes();
+  }, fail);
+}
+</script>
+{% endblock %}

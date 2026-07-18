@@ -1,0 +1,52 @@
+{
+  "data": [
+    {
+      "id": "fb50c352-4865-45cc-b54c-fa6b87821ea4",
+      "corporateId": "109144",
+      "slug": "toy-story-5",
+      "title": "TOY STORY 5",
+      "recommended": true,
+      "openingDate": "2026-06-18T00:00:00.000Z",
+      "runTime": 102,
+      "premiere": false,
+      "status": "SHOWING_NOW",
+      "posterUrl": "https://cdn.cinemark.com.ar/content/posters/HO00012393.jpg",
+      "rating": "G",
+      "formats": [{"name": "2D", "shortName": "2D"}],
+      "order": 1,
+      "languages": [{"name": "CASTELLANO", "shortName": "CAST"}]
+    },
+    {
+      "id": "9f2f8f0a-0000-0000-0000-000000000000",
+      "corporateId": "110136",
+      "slug": "obsesion",
+      "title": "OBSESIÓN",
+      "recommended": true,
+      "openingDate": "2026-07-10T00:00:00.000Z",
+      "runTime": 98,
+      "premiere": true,
+      "status": "SHOWING_NOW",
+      "posterUrl": "https://cdn.cinemark.com.ar/content/posters/HO00012289.jpg",
+      "rating": "16",
+      "formats": [{"name": "2D", "shortName": "2D"}],
+      "order": 2,
+      "languages": [{"name": "SUBTITULADA", "shortName": "SUB"}]
+    },
+    {
+      "id": "0b8ddffa-c2fb-4d79-ab08-6f94c17ed1d5",
+      "corporateId": "110895",
+      "slug": "el-gran-viaje",
+      "title": "EL GRAN VIAJE",
+      "recommended": false,
+      "openingDate": "2026-07-23T00:00:00.000Z",
+      "runTime": 75,
+      "premiere": false,
+      "status": "COMING_SOON",
+      "posterUrl": "https://cdn.cinemark.com.ar/content/posters/HO00012500.jpg",
+      "rating": "G",
+      "formats": [{"name": "2D", "shortName": "2D"}],
+      "order": 3,
+      "languages": [{"name": "CASTELLANO", "shortName": "CAST"}]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import movie_url, chain_badges %}
+{% block nav_extra %}
+<input class="search" type="search" name="q" placeholder="Buscar película…"
+       hx-get="/buscar" hx-trigger="input changed delay:300ms" hx-target="#movies">
+{% endblock %}
+{% block content %}
+{% if hero %}
+<section class="hero">
+  {% if hero.poster_url %}
+  <div class="hero-bg" style="background-image:url('{{ hero.poster_url }}')"></div>
+  {% endif %}
+  <div class="hero-content">
+    {% if hero.poster_url %}
+    <img class="hero-poster" src="{{ hero.poster_url }}" alt="{{ hero.title }}">
+    {% endif %}
+    <div class="hero-text">
+      <p class="kicker">Destacada</p>
+      <h1>{{ hero.title }}</h1>
+      <div class="chips">
+        {% if hero.run_time %}<span class="chip">{{ hero.run_time }} min</span>{% endif %}
+        {% if hero.rating %}<span class="chip">{{ hero.rating }}</span>{% endif %}
+        {% for f in hero.formats[:4] %}<span class="chip">{{ f }}</span>{% endfor %}
+      </div>
+      <div class="badges">{{ chain_badges(hero) }}</div>
+      <a class="btn btn-primary" href="{{ movie_url(hero) }}">Ver funciones</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+<h2 class="section-title">En cartelera</h2>
+<div id="movies">
+  {% include "_movies.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script type="text/javascript">
+        localStorage.openpages = Date.now();
+        var onLocalStorageEvent = function (e) {
+            if (e.key == "page_available") {
+                //alert("Ya existe otra ventana abierta de VoyAlCine.net");
+                window.location.replace('/cerrar.aspx');
+            }
+        };
+        window.addEventListener('storage', onLocalStorageEvent, false);
+    </script>
+    <title>Voy al Cine</title>
+</head>
+<body>
+    <div class="navbar-account"> <span id="ctl00_lblLogin"><a href = 'ingresar.aspx'> MI CUENTA </a></span> <i class="lni lni-user"></i> </div>
+    <form method="post" action="./ingresar.aspx" id="aspnetForm">
+        <input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+        <input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+        <input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+        <input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="hM2ZmU3NTRIMMED" />
+        <input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="D2114CCF" />
+        <input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="qkzMzUwTRIMMED" />
+        <input name="ctl00$Contenido$txtIdOrMail" type="text" id="ctl00_Contenido_txtIdOrMail" />
+        <input name="ctl00$Contenido$txtpass" type="password" id="ctl00_Contenido_txtpass" />
+    </form>
+</body>
+</html>

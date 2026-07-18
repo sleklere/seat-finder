@@ -1,0 +1,62 @@
+{
+  "id": 5735,
+  "name": "Obsesión",
+  "days": {
+    "2026-07-14": [
+      {
+        "id": 11,
+        "name": "Showcase Haedo",
+        "ewaveId": 3200,
+        "formats": [
+          {
+            "formatDescription": "2D-Subtitulado",
+            "showId": "86652A",
+            "performances": [
+              {"performanceId": 433886, "showTime": "19:50"},
+              {"performanceId": 433887, "showTime": "22:30"},
+              {"performanceId": 433888, "showTime": "N 01:00"}
+            ]
+          },
+          {
+            "formatDescription": "2D-Doblada",
+            "showId": "86651A",
+            "performances": [
+              {"performanceId": 433884, "showTime": "14:10"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "name": "Showcase Norcenter",
+        "ewaveId": 3204,
+        "formats": [
+          {
+            "formatDescription": "2D-Subtitulado",
+            "showId": "86652A",
+            "performances": [
+              {"performanceId": 565822, "showTime": "17:15"},
+              {"performanceId": 565823, "showTime": "19:40"}
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-07-15": [
+      {
+        "id": 13,
+        "name": "Showcase Norcenter",
+        "ewaveId": 3204,
+        "formats": [
+          {
+            "formatDescription": "2D-Subtitulado",
+            "showId": "86652A",
+            "performances": [
+              {"performanceId": 565870, "showTime": "14:10"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

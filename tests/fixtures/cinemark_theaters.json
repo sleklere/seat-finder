@@ -1,0 +1,44 @@
+{
+  "data": [
+    {
+      "id": 103,
+      "name": "Abasto",
+      "slug": "abasto",
+      "city": "CABA",
+      "latitude": "-34.603",
+      "longitude": "-58.4108"
+    },
+    {
+      "id": 2015,
+      "name": "Alto Avellaneda",
+      "slug": "altoavellaneda",
+      "city": "Buenos Aires",
+      "latitude": "-34.6763",
+      "longitude": "-58.3688"
+    },
+    {
+      "id": 734,
+      "name": "Caballito",
+      "slug": "caballito",
+      "city": "CABA",
+      "latitude": "-34.6159",
+      "longitude": "-58.4286"
+    },
+    {
+      "id": 104,
+      "name": "Unicenter",
+      "slug": "unicenter",
+      "city": "Buenos Aires",
+      "latitude": "-34.5088",
+      "longitude": "-58.5238"
+    },
+    {
+      "id": 732,
+      "name": "Mendoza",
+      "slug": "mendoza",
+      "city": "Interior",
+      "latitude": "-32.9546",
+      "longitude": "-68.8594"
+    }
+  ]
+}

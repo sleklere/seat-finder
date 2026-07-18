@@ -1,0 +1,52 @@
+{
+  "data": [
+    {
+      "movieId": "HO00012289",
+      "movieName": "OBSESIÓN",
+      "corporateId": "110136",
+      "language": {"id": "3967bae2-8288-4f36-995f-259683c67f21", "name": "SUBTITULADA", "shortName": "SUB"},
+      "formats": [{"id": "3", "name": "2D", "shortName": "2D"}],
+      "theaterId": "730",
+      "theaterRoom": "4",
+      "sessionId": "113684",
+      "sessionFormat": "2D",
+      "sessionDateTime": "2026-07-13T22:50:00.000Z",
+      "sessionDisplayDate": "2026-07-13",
+      "isLateNightSession": false,
+      "occupation": {"availableSeats": 165, "capacity": 195, "status": "HIGH"},
+      "premiere": true
+    },
+    {
+      "movieId": "HO00012289",
+      "movieName": "OBSESIÓN",
+      "corporateId": "110136",
+      "language": {"id": "3967bae2-8288-4f36-995f-259683c67f21", "name": "SUBTITULADA", "shortName": "SUB"},
+      "formats": [{"id": "3", "name": "2D", "shortName": "2D"}],
+      "theaterId": "733",
+      "theaterRoom": "4",
+      "sessionId": "160771",
+      "sessionFormat": "2D",
+      "sessionDateTime": "2026-07-18T00:40:00.000Z",
+      "sessionDisplayDate": "2026-07-17",
+      "isLateNightSession": true,
+      "occupation": {"availableSeats": 12, "capacity": 250, "status": "LOW"},
+      "premiere": false
+    },
+    {
+      "movieId": "HO00012289",
+      "movieName": "OBSESIÓN",
+      "corporateId": "110136",
+      "language": {"id": "3967bae2-8288-4f36-995f-259683c67f21", "name": "CASTELLANO", "shortName": "CAST"},
+      "formats": [{"id": "3", "name": "2D", "shortName": "2D"}],
+      "theaterId": "103",
+      "theaterRoom": "2",
+      "sessionId": "160772",
+      "sessionFormat": "2D",
+      "sessionDateTime": "2026-07-14T18:30:00.000Z",
+      "sessionDisplayDate": "2026-07-14",
+      "isLateNightSession": false,
+      "occupation": null,
+      "premiere": false
+    }
+  ]
+}

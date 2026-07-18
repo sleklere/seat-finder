@@ -1,0 +1,21 @@
+{% from "_macros.html" import movie_url, chain_badges %}
+{% for msg in errors %}
+<p class="chain-error">⚠️ {{ msg }}</p>
+{% endfor %}
+{% if movies %}
+<div class="movie-grid">
+  {% for m in movies %}
+  <a class="movie-card" href="{{ movie_url(m) }}">
+    <div class="poster-wrap">
+      {% if m.poster_url %}
+      <img src="{{ m.poster_url }}" alt="{{ m.title }}" loading="lazy">
+      {% endif %}
+    </div>
+    <h3>{{ m.title }}</h3>
+    <div class="badges">{{ chain_badges(m) }}</div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">No se encontraron películas.</p>
+{% endif %}

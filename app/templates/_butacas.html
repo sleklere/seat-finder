@@ -1,0 +1,42 @@
+<div class="butacas">
+{% if finished %}
+  <span class="occ occ-na">función finalizada</span>
+{% elif s %}
+  <span class="seat-chips">
+    {% set ratio = s.free / s.total if s.total else 0 %}
+    {% if s.free == 0 %}
+    <span class="occ occ-full">agotada, {{ s.free }}/{{ s.total }}</span>
+    {% elif ratio >= 0.5 %}
+    <span class="occ occ-high">libres {{ s.free }}/{{ s.total }}</span>
+    {% elif ratio >= 0.2 %}
+    <span class="occ occ-mid">libres {{ s.free }}/{{ s.total }}</span>
+    {% else %}
+    <span class="occ occ-low">libres {{ s.free }}/{{ s.total }}</span>
+    {% endif %}
+    <span class="occ occ-midrows">filas del medio: {{ s.mid_free }}/{{ s.mid_total }}</span>
+  </span>
+  {% if svg %}
+  <details class="seat-map-box">
+    <summary>ver mapa</summary>
+    <div class="seat-legend">
+      <span><i class="sw sw-av"></i>libre</span>
+      <span><i class="sw sw-sold"></i>ocupada</span>
+      <span><i class="sw sw-hand"></i>especial</span>
+      <span><i class="sw sw-mid"></i>filas del medio</span>
+    </div>
+    <div class="seat-map-scroll">{{ svg|safe }}</div>
+  </details>
+  {% endif %}
+  <span class="seat-updated">
+    <span class="seat-age">{{ age_label }}{% if refreshing %} · actualizando…{% endif %}</span>
+    <button class="btn btn-outline btn-sm btn-butacas seat-refresh"
+            hx-get="/funcion/butacas?filmid={{ filmid }}&perf={{ perf }}&cinema={{ cinema }}&date={{ date }}&show={{ show }}{% if t %}&t={{ t }}{% endif %}&force=1"
+            hx-target="closest .butacas" hx-swap="outerHTML" hx-disabled-elt="this">
+      <span class="btn-idle">actualizar</span>
+      <span class="btn-busy"><span class="spinner" aria-hidden="true"></span>buscando…</span>
+    </button>
+  </span>
+{% else %}
+  <span class="occ occ-na">no disponible</span>
+{% endif %}
+</div>

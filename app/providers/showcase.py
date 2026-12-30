@@ -33,7 +33,7 @@ VENUES: dict[int, tuple[float, float, str]] = {
     3220: (-31.3060, -64.2550, "interior"),   # Showcase Villa Allende
 }
 
-_FILMID_RE = re.compile(r"pelicula\?filmid=(\d+)")
+_FILMID_RE = re.compile(r"pelicula(?:/|\?filmid=)(\d+)\b")
 
 
 async def fetch_home(client: httpx.AsyncClient) -> str:
@@ -49,12 +49,16 @@ async def fetch_tree(client: httpx.AsyncClient, film_id: str) -> dict:
 
 
 def parse_movies(html: str) -> list[Movie]:
-    """Parse .boxfilm cards from the homepage; dedupe by filmid."""
+    """Parse current and legacy movie cards from the homepage; dedupe by filmid."""
     soup = BeautifulSoup(html, "html.parser")
     movies: dict[str, Movie] = {}
-    for box in soup.select(".boxfilm"):
-        link = box.select_one(".titulo-pelicula h2 a")
-        if link is None:
+    for box in soup.select("a.tarjeta, .boxfilm"):
+        if box.name == "a":
+            link = box
+            title = box.select_one(".tarjeta-titulo")
+        else:
+            title = link = box.select_one(".titulo-pelicula h2 a")
+        if title is None or not title.get_text(strip=True):
             continue
         m = _FILMID_RE.search(link.get("href", ""))
         if not m:
@@ -62,7 +66,7 @@ def parse_movies(html: str) -> list[Movie]:
         film_id = m.group(1)
         if film_id in movies:
             continue
-        img = box.select_one(".afiche-pelicula img")
+        img = box.select_one(".afiche img, .afiche-pelicula img")
         poster = (
             img["src"] if img and img.get("src")
             else f"https://static.voyalcine.net/Uploads/i{film_id}.jpg"
@@ -70,7 +74,7 @@ def parse_movies(html: str) -> list[Movie]:
         movies[film_id] = Movie(
             chain="showcase",
             id=film_id,
-            title=link.get_text(strip=True),
+            title=title.get_text(strip=True),
             poster_url=poster,
         )
     return list(movies.values())

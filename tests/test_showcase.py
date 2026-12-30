@@ -19,6 +19,29 @@ def test_parse_movies_dedupes_by_filmid():
     assert by_id["5735"].poster_url == "https://static.voyalcine.net/Uploads/i5735.jpg"
 
 
+def test_current_card_excludes_format_and_rating_from_title():
+    html = """<a class="tarjeta" href="/pelicula/6137/avengers-doomsday">
+ <span class="etiquetas formatos">
+  <span class="etiqueta manual etiqueta-infinity-vision">
+   Infinity Vision
+  </span>
+ </span>
+ <span class="afiche">
+  <img alt="" decoding="async" fetchpriority="high" height="356" loading="eager" src="https://static.voyalcine.net/Uploads/i6137.jpg" width="240"/>
+  <span class="calificacion">
+   SP
+  </span>
+ </span>
+ <span class="tarjeta-titulo">
+  Avengers: doomsday
+ </span>
+</a>"""
+    movie, = parse_movies(html)
+    assert movie.id == "6137"
+    assert movie.title == "Avengers: doomsday"
+    assert movie.poster_url == "https://static.voyalcine.net/Uploads/i6137.jpg"
+
+
 def test_parse_tree():
     tree = json.loads((FIXTURES / "showcase_tree.json").read_text())
     showtimes = parse_tree(tree, "5735")
